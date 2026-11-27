@@ -1,8 +1,14 @@
 import authService from '../services/authService.js';
 import { regenerateSession, saveSession, endSession } from '../utils/session.js';
+import { parseUsername } from '../utils/validators.js';
 
 async function login(req, res) {
-  const { username, password } = req.body;
+  const username = parseUsername(req.body.username);
+  const { password } = req.body;
+
+  if (!username || typeof password !== 'string') {
+    return res.redirect('/auth/login?error=1');
+  }
 
   const user = await authService.login(username, password);
 

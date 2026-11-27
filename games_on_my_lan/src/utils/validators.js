@@ -145,6 +145,22 @@ export function isValidId(value) {
   return /^\d{1,9}$/.test(value);
 }
 
+// ---------- Credenciales (registro y login) ----------
+
+// Coincide con VARCHAR(100) de schema.sql
+export const USERNAME_MAX_LENGTH = 100;
+
+// Devuelve el usuario limpio, o null si no es válido.
+export function parseUsername(value) {
+  if (typeof value !== 'string') return null;
+
+  const username = value.trim();
+
+  if (username === '' || username.length > USERNAME_MAX_LENGTH) return null;
+
+  return username;
+}
+
 // ---------- Cambio de contraseña ----------
 
 export const PASSWORD_MIN_LENGTH = 1;
@@ -179,4 +195,13 @@ export function validatePasswordChange({ currentPassword, newPassword, confirmPa
   }
 
   return null;
+}
+
+// La contraseña no se trimmea: los espacios pueden ser parte de ella.
+export function isValidPassword(value) {
+  return (
+    typeof value === 'string' &&
+    value !== '' &&
+    Buffer.byteLength(value, 'utf8') <= PASSWORD_MAX_BYTES
+  );
 }

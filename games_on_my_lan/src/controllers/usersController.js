@@ -9,10 +9,20 @@ import {
   destroyOtherSessions,
 } from '../utils/session.js';
 import { canDeleteUser } from '../utils/permissions.js';
-import { isValidId, validatePasswordChange } from '../utils/validators.js';
+import {
+  isValidId,
+  isValidPassword,
+  parseUsername,
+  validatePasswordChange,
+} from '../utils/validators.js';
 
 async function register(req, res) {
-  const { username, password } = req.body;
+  const username = parseUsername(req.body.username);
+  const { password } = req.body;
+
+  if (!username || !isValidPassword(password)) {
+    return res.redirect('/users/register?error=1');
+  }
 
   try {
     const userId = await usersService.registerUser(username, password);
