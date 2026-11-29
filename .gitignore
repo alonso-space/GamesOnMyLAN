@@ -185,3 +185,6 @@ settings.json.bak
 
 # backup folder
 backups/
+# Parches sueltos
+*.patch
+*.diff
